@@ -212,7 +212,8 @@ derive_alcohol_risk <- function(clc_sex, alc_11, alcdwky) {
 #' library(dplyr)
 #' cycle4 |>
 #'   mutate(alc_detailed_risk_score = derive_alcohol_risk_detailed(
-#'     clc_sex, alc_11, alcdwky, alc_17, alc_18)) |>
+#'     clc_sex, alc_11, alcdwky, alc_17, alc_18
+#'   )) |>
 #'   head()
 #'
 #' @seealso [derive_alcohol_risk()] for basic risk scoring without drinking history

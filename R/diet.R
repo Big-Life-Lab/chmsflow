@@ -52,8 +52,10 @@
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle2 |>
-#'   mutate(total_fv = calculate_fv_daily_cycles1to2(wsdd14y, gfvd17y, gfvd18y,
-#'     gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+#'   mutate(total_fv = calculate_fv_daily_cycles1to2(
+#'     wsdd14y, gfvd17y, gfvd18y,
+#'     gfvd19y, gfvd20y, gfvd22y, gfvd23y
+#'   )) |>
 #'   head()
 #'
 #' @seealso [calculate_fv_daily_cycles3to6()] for cycles 3-6 fruit and vegetable consumption, [categorize_diet_quality()] for overall diet quality
@@ -136,8 +138,10 @@ calculate_fv_daily_cycles1to2 <- function(wsdd14y, gfvd17y, gfvd18y, gfvd19y, gf
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle4 |>
-#'   mutate(total_fv = calculate_fv_daily_cycles3to6(wsdd34y, wsdd35y, gfvd17ay,
-#'     gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+#'   mutate(total_fv = calculate_fv_daily_cycles3to6(
+#'     wsdd34y, wsdd35y, gfvd17ay,
+#'     gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y
+#'   )) |>
 #'   head()
 #'
 #' @seealso [calculate_fv_daily_cycles1to2()] for cycles 1-2 fruit and vegetable consumption, [categorize_diet_quality()] for overall diet quality
@@ -195,8 +199,10 @@ calculate_fv_daily_cycles3to6 <- function(wsdd34y, wsdd35y, gfvd17ay, gfvd17by, 
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle4 |>
-#'   mutate(total_fv = calculate_fv_daily_cycles3to6(wsdd34y, wsdd35y, gfvd17ay,
-#'     gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+#'   mutate(total_fv = calculate_fv_daily_cycles3to6(
+#'     wsdd34y, wsdd35y, gfvd17ay,
+#'     gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y
+#'   )) |>
 #'   mutate(diet_quality = categorize_diet_quality(total_fv)) |>
 #'   head()
 #'

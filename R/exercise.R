@@ -49,8 +49,10 @@
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle4 |>
-#'   mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+#'   mutate(avg_exercise = calculate_exercise_daily_avg(
+#'     ammdmva1, ammdmva2,
+#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7
+#'   )) |>
 #'   head()
 #'
 #' @seealso [calculate_exercise_weekly()] for activity unit conversion, [categorize_exercise()] for activity level classification
@@ -103,8 +105,10 @@ calculate_exercise_daily_avg <- function(ammdmva1, ammdmva2, ammdmva3, ammdmva4,
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle4 |>
-#'   mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+#'   mutate(avg_exercise = calculate_exercise_daily_avg(
+#'     ammdmva1, ammdmva2,
+#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7
+#'   )) |>
 #'   mutate(min_per_week = calculate_exercise_weekly(avg_exercise)) |>
 #'   head()
 #'
@@ -160,8 +164,10 @@ calculate_exercise_weekly <- function(mvpa_min) {
 #' # Database usage: Applied to survey datasets
 #' library(dplyr)
 #' cycle4 |>
-#'   mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+#'   mutate(avg_exercise = calculate_exercise_daily_avg(
+#'     ammdmva1, ammdmva2,
+#'     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7
+#'   )) |>
 #'   mutate(min_per_week = calculate_exercise_weekly(avg_exercise)) |>
 #'   mutate(pa_category = categorize_exercise(min_per_week)) |>
 #'   head()
