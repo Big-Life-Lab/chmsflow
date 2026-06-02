@@ -154,7 +154,8 @@ derive_alcohol_risk_detailed(
 library(dplyr)
 cycle4 |>
   mutate(alc_detailed_risk_score = derive_alcohol_risk_detailed(
-    clc_sex, alc_11, alcdwky, alc_17, alc_18)) |>
+    clc_sex, alc_11, alcdwky, alc_17, alc_18
+  )) |>
   head()
 #>   alc_11 alc_17 alc_18 alcdwky ammdmva1 ammdmva2 ammdmva3 ammdmva4 ammdmva5
 #> 1      1      2      1      78       84      278      103      298      201

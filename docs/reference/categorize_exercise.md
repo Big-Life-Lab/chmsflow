@@ -66,8 +66,10 @@ categorize_exercise(c(180, 120, 150))
 # Database usage: Applied to survey datasets
 library(dplyr)
 cycle4 |>
-  mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-    ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+  mutate(avg_exercise = calculate_exercise_daily_avg(
+    ammdmva1, ammdmva2,
+    ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7
+  )) |>
   mutate(min_per_week = calculate_exercise_weekly(avg_exercise)) |>
   mutate(pa_category = categorize_exercise(min_per_week)) |>
   head()

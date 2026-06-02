@@ -65,8 +65,10 @@ categorize_diet_quality(c(3, 7, 5))
 # Database usage: Applied to survey datasets
 library(dplyr)
 cycle4 |>
-  mutate(total_fv = calculate_fv_daily_cycles3to6(wsdd34y, wsdd35y, gfvd17ay,
-    gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+  mutate(total_fv = calculate_fv_daily_cycles3to6(
+    wsdd34y, wsdd35y, gfvd17ay,
+    gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y
+  )) |>
   mutate(diet_quality = categorize_diet_quality(total_fv)) |>
   head()
 #>   alc_11 alc_17 alc_18 alcdwky ammdmva1 ammdmva2 ammdmva3 ammdmva4 ammdmva5
