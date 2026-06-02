@@ -43,9 +43,12 @@ is_lowest_income_quintile(c(3, 1, 5))
 # Returns: c(2, 1, 2)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(in_lowest_quintile = is_lowest_income_quintile(income_category))
+library(dplyr)
+cycle4 |>
+  mutate(adj_hh_income = calculate_household_income(thi_01, dhhdhsz)) |>
+  mutate(income_category = categorize_income_quintile(adj_hh_income)) |>
+  mutate(in_lowest_quintile = is_lowest_income_quintile(income_category)) |>
+  head()
 
 }
 \seealso{

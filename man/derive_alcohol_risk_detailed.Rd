@@ -96,13 +96,11 @@ derive_alcohol_risk_detailed(
 # Returns: c(2, 3, 2)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(
-#     alc_detailed_risk_score = derive_alcohol_risk_detailed(
-#       clc_sex, alc_11, alcdwky, alc_17, alc_18
-#     )
-#   )
+library(dplyr)
+cycle4 |>
+  mutate(alc_detailed_risk_score = derive_alcohol_risk_detailed(
+    clc_sex, alc_11, alcdwky, alc_17, alc_18)) |>
+  head()
 
 }
 \references{

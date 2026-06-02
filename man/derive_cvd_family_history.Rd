@@ -63,9 +63,10 @@ derive_cvd_family_history(
 # Returns: c(1, 1, 2)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(cvd_family_history = derive_cvd_family_history(fmh_11, fmh_12, fmh_13, fmh_14))
+library(dplyr)
+cycle4 |>
+  mutate(cvd_family_history = derive_cvd_family_history(fmh_11, fmh_12, fmh_13, fmh_14)) |>
+  head()
 
 }
 \seealso{

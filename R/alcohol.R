@@ -82,9 +82,10 @@
 #' # Returns: c(1, 2, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(alc_risk_score = derive_alcohol_risk(clc_sex, alc_11, alcdwky))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(alc_risk_score = derive_alcohol_risk(clc_sex, alc_11, alcdwky)) |>
+#'   head()
 #'
 #' @seealso [derive_alcohol_risk_detailed()] for extended categorization including former/never drinkers
 #' @references Canada's Low-Risk Alcohol Drinking Guidelines, Health Canada
@@ -208,13 +209,11 @@ derive_alcohol_risk <- function(clc_sex, alc_11, alcdwky) {
 #' # Returns: c(2, 3, 2)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(
-#' #     alc_detailed_risk_score = derive_alcohol_risk_detailed(
-#' #       clc_sex, alc_11, alcdwky, alc_17, alc_18
-#' #     )
-#' #   )
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(alc_detailed_risk_score = derive_alcohol_risk_detailed(
+#'     clc_sex, alc_11, alcdwky, alc_17, alc_18)) |>
+#'   head()
 #'
 #' @seealso [derive_alcohol_risk()] for basic risk scoring without drinking history
 #' @references Canada's Low-Risk Alcohol Drinking Guidelines, Health Canada

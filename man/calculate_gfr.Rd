@@ -68,9 +68,10 @@ calculate_gfr(
 # Returns: c(67.27905, 99.94114, 70.38001)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age))
+library(dplyr)
+cycle4 |>
+  mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age)) |>
+  head()
 
 }
 \seealso{

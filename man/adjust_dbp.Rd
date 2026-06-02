@@ -44,9 +44,10 @@ adjust_dbp(bpmdpbpd = c(80, 90, 100))
 # Returns: c(82, 90.3, 98.6)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(dbp_adj_mmhg = adjust_dbp(bpmdpbpd))
+library(dplyr)
+cycle4 |>
+  mutate(dbp_adj_mmhg = adjust_dbp(bpmdpbpd)) |>
+  head()
 
 }
 \seealso{

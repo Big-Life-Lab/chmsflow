@@ -36,9 +36,10 @@
 #' # Returns: c(3.5, 5.0, 5.0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl)) |>
+#'   head()
 #'
 #' @seealso [categorize_nonhdl()]
 #' @export
@@ -89,9 +90,11 @@ calculate_nonhdl <- function(lab_chol, lab_hdl) {
 #' # Returns: c(1, 2, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(non_hdl_category = categorize_nonhdl(non_hdl))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl)) |>
+#'   mutate(non_hdl_category = categorize_nonhdl(non_hdl)) |>
+#'   head()
 #'
 #' @seealso [calculate_nonhdl()]
 #' @export
@@ -146,9 +149,10 @@ categorize_nonhdl <- function(nonhdl) {
 #' # Returns: c(0.5, 0.5, 0.5)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(whtr = calculate_waist_height_ratio(hwm_11cm, hwm_14cx))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(whtr = calculate_waist_height_ratio(hwm_11cm, hwm_14cx)) |>
+#'   head()
 #'
 #' @export
 calculate_waist_height_ratio <- function(hwm_11cm, hwm_14cx) {

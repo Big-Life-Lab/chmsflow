@@ -59,9 +59,11 @@
 #' # Returns: c(1, 1, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(diabetes_status = derive_diabetes_status(diab_a1c, ccc_51, diab_med))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(diab_a1c = 1, diab_med = 0) |>
+#'   mutate(diabetes_status = derive_diabetes_status(diab_a1c, ccc_51, diab_med)) |>
+#'   head()
 #'
 #' @seealso Related health condition functions: [derive_hypertension()], [calculate_gfr()]
 #' @export

@@ -46,8 +46,9 @@ calculate_waist_height_ratio(hwm_11cm = c(170, 180, 160), hwm_14cx = c(85, 90, 8
 # Returns: c(0.5, 0.5, 0.5)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(whtr = calculate_waist_height_ratio(hwm_11cm, hwm_14cx))
+library(dplyr)
+cycle4 |>
+  mutate(whtr = calculate_waist_height_ratio(hwm_11cm, hwm_14cx)) |>
+  head()
 
 }

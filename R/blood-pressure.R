@@ -33,9 +33,10 @@
 #' # Returns: c(123, 132.3, 141.6)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps)) |>
+#'   head()
 #'
 #' @seealso [adjust_dbp()] for diastolic blood pressure adjustment, [derive_hypertension()] for hypertension classification
 #' @export
@@ -86,9 +87,10 @@ adjust_sbp <- function(bpmdpbps) {
 #' # Returns: c(82, 90.3, 98.6)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(dbp_adj_mmhg = adjust_dbp(bpmdpbpd))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(dbp_adj_mmhg = adjust_dbp(bpmdpbpd)) |>
+#'   head()
 #'
 #' @seealso [adjust_sbp()] for systolic blood pressure adjustment, [derive_hypertension()] for hypertension classification
 #' @export
@@ -178,9 +180,12 @@ adjust_dbp <- function(bpmdpbpd) {
 #' # Returns: c(1, 2, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(hypertension = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(any_htn_med = 0) |>
+#'   mutate(htn = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med)) |>
+#'   select(clinicid, bpmdpbps, bpmdpbpd, htn) |>
+#'   head()
 #'
 #' @seealso [adjust_sbp()], [adjust_dbp()] for blood pressure adjustment, [derive_hypertension_adj()] for adjusted BP classification
 #' @export
@@ -305,9 +310,13 @@ derive_hypertension <- function(bpmdpbps, bpmdpbpd, any_htn_med, ccc_32 = 2, cvd
 #' # Returns: c(1, 2, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(hypertension_adj = derive_hypertension_adj(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps), dbp_adj_mmhg = adjust_dbp(bpmdpbpd)) |>
+#'   mutate(any_htn_med = 0) |>
+#'   mutate(htn_adj = derive_hypertension_adj(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med)) |>
+#'   select(clinicid, sbp_adj_mmhg, dbp_adj_mmhg, htn_adj) |>
+#'   head()
 #'
 #' @seealso [derive_hypertension()] for unadjusted BP classification
 #' @export
@@ -433,9 +442,12 @@ derive_hypertension_adj <- function(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med, ccc
 #' # Returns: c(2, 1, 2)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(controlled_htn = derive_hypertension_control(bpmdpbps, bpmdpbpd, any_htn_med))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(any_htn_med = 1) |>
+#'   mutate(ctrl = derive_hypertension_control(bpmdpbps, bpmdpbpd, any_htn_med)) |>
+#'   select(clinicid, bpmdpbps, bpmdpbpd, ctrl) |>
+#'   head()
 #'
 #' @seealso [derive_hypertension_control_adj()] for controlled status with adjusted BP
 #' @export
@@ -573,10 +585,13 @@ derive_hypertension_control <- function(bpmdpbps, bpmdpbpd, any_htn_med, ccc_32 
 #' # Returns: c(2, 1, 2)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(controlled_htn_adj = derive_hypertension_control_adj(sbp_adj_mmhg,
-#' #     dbp_adj_mmhg, any_htn_med))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps), dbp_adj_mmhg = adjust_dbp(bpmdpbpd)) |>
+#'   mutate(any_htn_med = 1) |>
+#'   mutate(ctrl_adj = derive_hypertension_control_adj(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med)) |>
+#'   select(clinicid, sbp_adj_mmhg, dbp_adj_mmhg, ctrl_adj) |>
+#'   head()
 #'
 #' @seealso [derive_hypertension_control()] for controlled status with unadjusted BP
 #' @export

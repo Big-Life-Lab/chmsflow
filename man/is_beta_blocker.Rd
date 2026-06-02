@@ -42,8 +42,9 @@ is_beta_blocker(c("C07AA13", "C07AA07"), c(3, 4))
 # Returns: c(1, 0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(beta_blocker = is_beta_blocker(meucatc, npi_25b))
+library(dplyr)
+cycle3_meds |>
+  mutate(beta_blocker = is_beta_blocker(meucatc, npi_25b)) |>
+  head()
 
 }

@@ -48,9 +48,10 @@ calculate_nonhdl(lab_chol = c(5.0, 6.0, 7.0), lab_hdl = c(1.5, 1.0, 2.0))
 # Returns: c(3.5, 5.0, 5.0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl))
+library(dplyr)
+cycle4 |>
+  mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl)) |>
+  head()
 
 }
 \seealso{

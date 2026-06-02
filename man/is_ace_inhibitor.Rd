@@ -42,8 +42,9 @@ is_ace_inhibitor(c("C09AB03", "C01AA05"), c(2, 1))
 # Returns: c(1, 0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(ace_inhibitor = is_ace_inhibitor(meucatc, npi_25b))
+library(dplyr)
+cycle3_meds |>
+  mutate(ace_inhibitor = is_ace_inhibitor(meucatc, npi_25b)) |>
+  head()
 
 }

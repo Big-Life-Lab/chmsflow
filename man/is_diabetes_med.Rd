@@ -42,8 +42,9 @@ is_diabetes_med(c("A10BB09", "C09AA02"), c(3, 2))
 # Returns: c(1, 0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(diabetes_med = is_diabetes_med(meucatc, npi_25b))
+library(dplyr)
+cycle3_meds |>
+  mutate(diabetes_med = is_diabetes_med(meucatc, npi_25b)) |>
+  head()
 
 }

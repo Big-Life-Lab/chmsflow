@@ -49,9 +49,11 @@ categorize_ckd(c(45, 75, 60))
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(ckd = categorize_ckd(gfr))
+library(dplyr)
+cycle4 |>
+  mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age)) |>
+  mutate(ckd = categorize_ckd(gfr)) |>
+  head()
 
 }
 \references{

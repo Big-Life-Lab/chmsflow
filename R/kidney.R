@@ -54,9 +54,10 @@
 #' # Returns: c(67.27905, 99.94114, 70.38001)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age)) |>
+#'   head()
 #'
 #' @seealso [categorize_ckd()] for CKD classification based on GFR values
 #' @export
@@ -125,9 +126,11 @@ calculate_gfr <- function(lab_bcre, pgdcgt, clc_sex, clc_age) {
 #' # Returns: c(1, 2, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(ckd = categorize_ckd(gfr))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(gfr = calculate_gfr(lab_bcre, pgdcgt, clc_sex, clc_age)) |>
+#'   mutate(ckd = categorize_ckd(gfr)) |>
+#'   head()
 #'
 #' @seealso [calculate_gfr()]
 #' @references Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. (2013). KDIGO 2012 clinical practice guideline for the evaluation and management of chronic kidney disease. Kidney international supplements, 3(1), 1-150.

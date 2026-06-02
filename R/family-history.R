@@ -40,9 +40,10 @@
 #' # Returns: c(1, 1, 1)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(cvd_personal_history = derive_cvd_personal_history(ccc_61, ccc_63, ccc_81))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(cvd_personal_history = derive_cvd_personal_history(ccc_61, ccc_63, ccc_81)) |>
+#'   head()
 #'
 #' @seealso [derive_cvd_family_history()]
 #' @export
@@ -114,9 +115,10 @@ derive_cvd_personal_history <- function(ccc_61, ccc_63, ccc_81) {
 #' # Returns: c(1, 1, 2)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(cvd_family_history = derive_cvd_family_history(fmh_11, fmh_12, fmh_13, fmh_14))
+#' library(dplyr)
+#' cycle4 |>
+#'   mutate(cvd_family_history = derive_cvd_family_history(fmh_11, fmh_12, fmh_13, fmh_14)) |>
+#'   head()
 #'
 #' @seealso [derive_cvd_personal_history()]
 #' @export

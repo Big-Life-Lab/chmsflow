@@ -72,10 +72,11 @@ calculate_exercise_daily_avg(
 # Returns: c(35, 39.28571)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-#     ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7))
+library(dplyr)
+cycle4 |>
+  mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
+    ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+  head()
 
 }
 \seealso{

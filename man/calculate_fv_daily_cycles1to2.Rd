@@ -75,10 +75,11 @@ calculate_fv_daily_cycles1to2(
 # Returns: c(2.164384, 2.356164)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(total_fv = calculate_fv_daily_cycles1to2(wsdd14y, gfvd17y, gfvd18y,
-#     gfvd19y, gfvd20y, gfvd22y, gfvd23y))
+library(dplyr)
+cycle2 |>
+  mutate(total_fv = calculate_fv_daily_cycles1to2(wsdd14y, gfvd17y, gfvd18y,
+    gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+  head()
 
 }
 \seealso{

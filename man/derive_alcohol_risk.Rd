@@ -101,9 +101,10 @@ derive_alcohol_risk(clc_sex = c(1, 2, 1), alc_11 = c(1, 1, 2), alcdwky = c(3, 12
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(alc_risk_score = derive_alcohol_risk(clc_sex, alc_11, alcdwky))
+library(dplyr)
+cycle4 |>
+  mutate(alc_risk_score = derive_alcohol_risk(clc_sex, alc_11, alcdwky)) |>
+  head()
 
 }
 \references{

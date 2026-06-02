@@ -108,9 +108,12 @@ derive_hypertension(
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(hypertension = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med))
+library(dplyr)
+cycle4 |>
+  mutate(any_htn_med = 0) |>
+  mutate(htn = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med)) |>
+  select(clinicid, bpmdpbps, bpmdpbpd, htn) |>
+  head()
 
 }
 \seealso{

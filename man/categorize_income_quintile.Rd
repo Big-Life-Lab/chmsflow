@@ -46,9 +46,11 @@ categorize_income_quintile(c(25000, 45000, 80000))
 # Returns: c(2, 3, 5)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(income_category = categorize_income_quintile(adj_hh_income))
+library(dplyr)
+cycle4 |>
+  mutate(adj_hh_income = calculate_household_income(thi_01, dhhdhsz)) |>
+  mutate(income_category = categorize_income_quintile(adj_hh_income)) |>
+  head()
 
 }
 \seealso{

@@ -57,9 +57,10 @@ is_atc_class <- function(meucatc, npi_25b, prefix, exclude = character()) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(beta_blocker = is_beta_blocker(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(beta_blocker = is_beta_blocker(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_beta_blocker <- function(meucatc, npi_25b) {
@@ -94,9 +95,10 @@ is_beta_blocker <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(ace_inhibitor = is_ace_inhibitor(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(ace_inhibitor = is_ace_inhibitor(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_ace_inhibitor <- function(meucatc, npi_25b) {
@@ -131,9 +133,10 @@ is_ace_inhibitor <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(diuretic = is_diuretic(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(diuretic = is_diuretic(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_diuretic <- function(meucatc, npi_25b) {
@@ -168,9 +171,10 @@ is_diuretic <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(ccb = is_calcium_channel_blocker(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(ccb = is_calcium_channel_blocker(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_calcium_channel_blocker <- function(meucatc, npi_25b) {
@@ -205,9 +209,10 @@ is_calcium_channel_blocker <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(other_antihtn = is_other_antihtn_med(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(other_antihtn = is_other_antihtn_med(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_other_antihtn_med <- function(meucatc, npi_25b) {
@@ -242,9 +247,10 @@ is_other_antihtn_med <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(any_antihtn = is_any_antihtn_med(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(any_antihtn = is_any_antihtn_med(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_any_antihtn_med <- function(meucatc, npi_25b) {
@@ -283,9 +289,10 @@ is_any_antihtn_med <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(nsaid = is_nsaid(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(nsaid = is_nsaid(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_nsaid <- function(meucatc, npi_25b) {
@@ -320,9 +327,10 @@ is_nsaid <- function(meucatc, npi_25b) {
 #' # Returns: c(1, 0)
 #'
 #' # Database usage: Applied to survey datasets
-#' # library(dplyr)
-#' # dataset |>
-#' #   mutate(diabetes_med = is_diabetes_med(meucatc, npi_25b))
+#' library(dplyr)
+#' cycle3_meds |>
+#'   mutate(diabetes_med = is_diabetes_med(meucatc, npi_25b)) |>
+#'   head()
 #'
 #' @export
 is_diabetes_med <- function(meucatc, npi_25b) {

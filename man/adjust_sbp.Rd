@@ -44,9 +44,10 @@ adjust_sbp(bpmdpbps = c(120, 130, 140))
 # Returns: c(123, 132.3, 141.6)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps))
+library(dplyr)
+cycle4 |>
+  mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps)) |>
+  head()
 
 }
 \seealso{

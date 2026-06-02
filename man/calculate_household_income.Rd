@@ -53,9 +53,10 @@ calculate_household_income(thi_01 = c(50000, 75000, 90000), dhhdhsz = c(3, 2, 1)
 # Returns: c(29411.76, 53571.43, 90000)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(adj_hh_income = calculate_household_income(thi_01, dhhdhsz))
+library(dplyr)
+cycle4 |>
+  mutate(adj_hh_income = calculate_household_income(thi_01, dhhdhsz)) |>
+  head()
 
 }
 \seealso{

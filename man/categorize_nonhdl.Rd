@@ -43,9 +43,11 @@ categorize_nonhdl(c(5.0, 3.8, 4.3))
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(non_hdl_category = categorize_nonhdl(non_hdl))
+library(dplyr)
+cycle4 |>
+  mutate(non_hdl = calculate_nonhdl(lab_chol, lab_hdl)) |>
+  mutate(non_hdl_category = categorize_nonhdl(non_hdl)) |>
+  head()
 
 }
 \seealso{
