@@ -74,8 +74,10 @@ calculate_exercise_daily_avg(
 # Database usage: Applied to survey datasets
 library(dplyr)
 cycle4 |>
-  mutate(avg_exercise = calculate_exercise_daily_avg(ammdmva1, ammdmva2,
-    ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7)) |>
+  mutate(avg_exercise = calculate_exercise_daily_avg(
+    ammdmva1, ammdmva2,
+    ammdmva3, ammdmva4, ammdmva5, ammdmva6, ammdmva7
+  )) |>
   head()
 
 }

@@ -99,8 +99,10 @@ calculate_pack_years(
 # Database usage: Applied to survey datasets
 library(dplyr)
 cycle4 |>
-  mutate(pack_years = calculate_pack_years(smkdsty, clc_age, smk_54, smk_52,
-    smk_31, smk_41, smk_53, smk_42, smk_21, smk_11)) |>
+  mutate(pack_years = calculate_pack_years(
+    smkdsty, clc_age, smk_54, smk_52,
+    smk_31, smk_41, smk_53, smk_42, smk_21, smk_11
+  )) |>
   head()
 
 }

@@ -90,8 +90,10 @@ calculate_fv_daily_cycles3to6(
 # Database usage: Applied to survey datasets
 library(dplyr)
 cycle4 |>
-  mutate(total_fv = calculate_fv_daily_cycles3to6(wsdd34y, wsdd35y, gfvd17ay,
-    gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y)) |>
+  mutate(total_fv = calculate_fv_daily_cycles3to6(
+    wsdd34y, wsdd35y, gfvd17ay,
+    gfvd17by, gfvd17cy, gfvd17dy, gfvd18y, gfvd19y, gfvd20y, gfvd22y, gfvd23y
+  )) |>
   head()
 
 }
