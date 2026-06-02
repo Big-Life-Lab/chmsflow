@@ -59,7 +59,15 @@ is_diuretic(c("C03AA03", "C03BA08"), c(3, 2))
 # Returns: c(1, 0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(diuretic = is_diuretic(meucatc, npi_25b))
+library(dplyr)
+cycle3_meds |>
+  mutate(diuretic = is_diuretic(meucatc, npi_25b)) |>
+  head()
+#>   clinicid meucatc npi_25b diuretic
+#> 1        1 C07AA05       2        0
+#> 2        1 C09AA06       3        0
+#> 3        1 C08CA01       1        0
+#> 4        1 A10BC02       3        0
+#> 5        1 C07AA05       2        0
+#> 6        1 C09AA06       3        0
 ```

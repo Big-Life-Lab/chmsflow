@@ -168,9 +168,19 @@
 <span class="r-in"><span><span class="co"># Returns: c(2, 1, 2)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Database usage: Applied to survey datasets</span></span></span>
-<span class="r-in"><span><span class="co"># library(dplyr)</span></span></span>
-<span class="r-in"><span><span class="co"># dataset |&gt;</span></span></span>
-<span class="r-in"><span><span class="co">#   mutate(controlled_htn = derive_hypertension_control(bpmdpbps, bpmdpbpd, any_htn_med))</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">cycle4</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>any_htn_med <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>ctrl <span class="op">=</span> <span class="fu">derive_hypertension_control</span><span class="op">(</span><span class="va">bpmdpbps</span>, <span class="va">bpmdpbpd</span>, <span class="va">any_htn_med</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">clinicid</span>, <span class="va">bpmdpbps</span>, <span class="va">bpmdpbpd</span>, <span class="va">ctrl</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   clinicid bpmdpbps bpmdpbpd ctrl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        1      207      142    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        2      101      137    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        3       92       58    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4        4      196      131    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5        5      152      100    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6        6       79       98    2</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
