@@ -154,18 +154,7 @@ derive_hypertension_adj(
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-library(dplyr)
-cycle4 |>
-  mutate(sbp_adj_mmhg = adjust_sbp(bpmdpbps), dbp_adj_mmhg = adjust_dbp(bpmdpbpd)) |>
-  mutate(any_htn_med = 0) |>
-  mutate(htn_adj = derive_hypertension_adj(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med)) |>
-  select(clinicid, sbp_adj_mmhg, dbp_adj_mmhg, htn_adj) |>
-  head()
-#>   clinicid sbp_adj_mmhg dbp_adj_mmhg htn_adj
-#> 1        1       203.91       133.46       1
-#> 2        2       105.33       129.31       1
-#> 3        3        96.96        63.74       2
-#> 4        4       193.68       124.33       1
-#> 5        5       152.76        98.60       1
-#> 6        6        84.87        96.94       1
+# library(dplyr)
+# dataset |>
+#   mutate(hypertension_adj = derive_hypertension_adj(sbp_adj_mmhg, dbp_adj_mmhg, any_htn_med))
 ```

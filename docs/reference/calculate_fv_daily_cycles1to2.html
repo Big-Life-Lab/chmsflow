@@ -45,7 +45,7 @@ obtain the average daily consumption of fruits and vegetables in a year."><meta 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Daily fruit and vegetable consumption in a year - cycles 1-2</h1>
-      <small class="dont-index">Source: <a href="https://github.com/Big-Life-Lab/chmsflow/blob/main/R/diet.R" class="external-link"><code>R/diet.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Big-Life-Lab/chmsflow/blob/v0.1.0/R/diet.R" class="external-link"><code>R/diet.R</code></a></small>
       <div class="d-none name"><code>calculate_fv_daily_cycles1to2.Rd</code></div>
     </div>
 
@@ -152,76 +152,10 @@ fruits and vegetables in a year.</p>
 <span class="r-in"><span><span class="co"># Returns: c(2.164384, 2.356164)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Database usage: Applied to survey datasets</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">cycle2</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>total_fv <span class="op">=</span> <span class="fu">calculate_fv_daily_cycles1to2</span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="va">wsdd14y</span>, <span class="va">gfvd17y</span>, <span class="va">gfvd18y</span>,</span></span>
-<span class="r-in"><span>    <span class="va">gfvd19y</span>, <span class="va">gfvd20y</span>, <span class="va">gfvd22y</span>, <span class="va">gfvd23y</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   clinicid alc_11 alc_17 alc_18 alcdwky ammdmva1 ammdmva2 ammdmva3 ammdmva4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        1      1      2      1      78       84      278      103      298</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2        2      1      1      2      23      364      269      308       38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3        3      1      1      2       6      193      365      318      236</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4        4      2      1      1      78      106      133      198      164</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5        5      1      1      2      22       76      346      209      106</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6        6      2      2      2      25      197      128      348       32</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ammdmva5 ammdmva6 ammdmva7 bir_14 bpmdpbpd bpmdpbps ccc_32 ccc_51 ccc_61</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      201      203      370   5213       95      140      2      1      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       15      210      157   4275       85      130      1      2      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      196      218      188   2409      996      996      8      8      8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      177      183      310   1746       65      110      1      2      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      176      351      188   3480       95      140      2      1      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       11      154       56   1616       85      130      1      2      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ccc_63 ccc_81 clc_age clc_sex dhh_ms dhhdhsz edudr04 fmh_11 fmh_12 fmh_13</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      2      1      20       1      5       9       1      1     45      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      2      2      30       2      1      11       3      2     58      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3      8      8      40       1      2      13       1      2     77      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      2      1      50       2      3       4       1      1      6      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      2      1      20       1      1      10       3      2     73      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6      2      2      30       2      1       9       1      2     58      2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   fmh_14 fmh_15 gendhdi gendmhi gen_15 gen_18 gen_20 gfvd17y gfvd18y gfvd19y</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     10      2       1       0      2      2      2    4625    1468     959</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     67      2       1       0      5      4      1    3524     552     544</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     11      2       3       3      4      4      2    3003    3608     151</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     27      1       0       2      1      4      2      34    2286       8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      4      1       0       4      5      3      1     197    2379     351</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     13      2       1       1      5      2      2    3754    2557     705</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gfvd20y gfvd22y gfvd23y hwm_11cm hwm_13kg hwm_14cx hwmdbmi  inc_21 incfimp4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     143     174      26      133      154      103      29 3314071        1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     456    1628    1419      116       79      158      10 2747217        2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     638     233    1072      198       99       96      31 1543159        1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     701    1295    1159      138       79      155      27  483007        3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5      68     992     853      119       44       63      27 3906575        1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     119    1166     900       88       77       65      21 3874350        3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lab_alkp lab_alt lab_bcre   lab_bpb   lab_ca lab_chol lab_ggt lab_hba1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       63     258       20 0.3736059 2.719105        7      61    0.070</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      145      44       30 0.8400649 2.193910        6     583    0.060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       92     224     9997 0.9175158 2.139553        9     385    9.997</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      117     322       50 0.6152745 2.102859       12     590    0.040</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       98     214       20 0.2774855 2.413914        4     617    0.070</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       46     108       30 0.2048727 2.763222        9     221    0.060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     lab_hdl lab_vitd lbf_soc lbfdwsl lbfdhpw mdcd11y phc_11 sdcdcgt sdcfimm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1.5674200  95.0413    8645       3      67    2857      1       1       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.7123669 267.6764    3214       3      91    2885      2       1       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2.9852664 186.9566     785       2      62    2755      2      96       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2.6124105 228.7261    1139       3     123    2858      1       2       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 3.5248630 211.7103    8922       5      42     102      2       1       1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.5014268 196.4104    1884       1      93    1726      2       1       1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   slp_11 slp_12 smk_11 smk_21 smk_31 smk_41 smk_42 smk_52 smk_53 smk_54 smkdsty</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      8      5      1     38     26     18      4     15     27     23       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2      9      5      1     43     14      4     12     20     67     21       4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     17      3      1     32      8     18     16     41      5     73       2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     13      1      1      9     22     12     21     13     18     21       4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     11      2      1     33     15     17     27     20     56     13       5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6      9      3      2     25     30     11     29     21     30     37       6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   wgt_full wsdd14y total_fv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       16    1500 24.36986</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       50    2785 29.88493</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       30    1467 27.86849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4       21    2742 22.53425</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       36    1357 16.97808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       25     131 25.56712</span>
+<span class="r-in"><span><span class="co"># library(dplyr)</span></span></span>
+<span class="r-in"><span><span class="co"># dataset |&gt;</span></span></span>
+<span class="r-in"><span><span class="co">#   mutate(total_fv = calculate_fv_daily_cycles1to2(wsdd14y, gfvd17y, gfvd18y,</span></span></span>
+<span class="r-in"><span><span class="co">#     gfvd19y, gfvd20y, gfvd22y, gfvd23y))</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

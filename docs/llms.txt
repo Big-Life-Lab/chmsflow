@@ -32,24 +32,24 @@ For use at a Research Data Centre (RDC), see
 ## Documentation
 
 - **Tutorial** – [Analysis
-  walkthrough](https://big-life-lab.github.io/chmsflow/articles/analysis_walkthrough.html):
+  walkthrough](https://big-life-lab.github.io/chmsflow/articles/analysis_walkthrough.md):
   end-to-end hypertension prevalence using cycles 3–6
 - **How-to guides** – [Recoding
-  medications](https://big-life-lab.github.io/chmsflow/articles/recoding_medications.html),
+  medications](https://big-life-lab.github.io/chmsflow/articles/recoding_medications.md),
   [Using chmsflow at an
-  RDC](https://big-life-lab.github.io/chmsflow/articles/using_chmsflow_at_an_rdc.html),
+  RDC](https://big-life-lab.github.io/chmsflow/articles/using_chmsflow_at_an_rdc.md),
   [Adding
-  variables](https://big-life-lab.github.io/chmsflow/articles/how_to_add_variables.html)
+  variables](https://big-life-lab.github.io/chmsflow/articles/how_to_add_variables.md)
 - **Explanation** –
-  [Methodology](https://big-life-lab.github.io/chmsflow/articles/methodology.html),
+  [Methodology](https://big-life-lab.github.io/chmsflow/articles/methodology.md),
   [Missing data (tagged
-  NA)](https://big-life-lab.github.io/chmsflow/articles/tagged_na_usage.html),
+  NA)](https://big-life-lab.github.io/chmsflow/articles/tagged_na_usage.md),
   [Derived
-  variables](https://big-life-lab.github.io/chmsflow/articles/derived_variables.html)
+  variables](https://big-life-lab.github.io/chmsflow/articles/derived_variables.md)
 - **Reference** – [Variable
-  schema](https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html),
+  schema](https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.md),
   [Function
-  reference](https://big-life-lab.github.io/chmsflow/reference/index.html)
+  reference](https://big-life-lab.github.io/chmsflow/reference/index.md)
 
 ## Contributing
 

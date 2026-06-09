@@ -155,17 +155,7 @@ derive_hypertension_control(
 # Returns: c(2, 1, 2)
 
 # Database usage: Applied to survey datasets
-library(dplyr)
-cycle4 |>
-  mutate(any_htn_med = 1) |>
-  mutate(ctrl = derive_hypertension_control(bpmdpbps, bpmdpbpd, any_htn_med)) |>
-  select(clinicid, bpmdpbps, bpmdpbpd, ctrl) |>
-  head()
-#>   clinicid bpmdpbps bpmdpbpd ctrl
-#> 1        1      207      142    2
-#> 2        2      101      137    2
-#> 3        3       92       58    1
-#> 4        4      196      131    2
-#> 5        5      152      100    2
-#> 6        6       79       98    2
+# library(dplyr)
+# dataset |>
+#   mutate(controlled_htn = derive_hypertension_control(bpmdpbps, bpmdpbpd, any_htn_med))
 ```

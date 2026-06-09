@@ -157,17 +157,7 @@ derive_hypertension(
 # Returns: c(1, 2, 1)
 
 # Database usage: Applied to survey datasets
-library(dplyr)
-cycle4 |>
-  mutate(any_htn_med = 0) |>
-  mutate(htn = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med)) |>
-  select(clinicid, bpmdpbps, bpmdpbpd, htn) |>
-  head()
-#>   clinicid bpmdpbps bpmdpbpd htn
-#> 1        1      207      142   1
-#> 2        2      101      137   1
-#> 3        3       92       58   2
-#> 4        4      196      131   1
-#> 5        5      152      100   1
-#> 6        6       79       98   1
+# library(dplyr)
+# dataset |>
+#   mutate(hypertension = derive_hypertension(bpmdpbps, bpmdpbpd, any_htn_med))
 ```

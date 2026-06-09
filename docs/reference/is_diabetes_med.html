@@ -41,7 +41,7 @@ This function processes multiple inputs efficiently."><meta property="og:image" 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Diabetes medications</h1>
-      <small class="dont-index">Source: <a href="https://github.com/Big-Life-Lab/chmsflow/blob/main/R/medications-predicates.R" class="external-link"><code>R/medications-predicates.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Big-Life-Lab/chmsflow/blob/v0.1.0/R/medications-predicates.R" class="external-link"><code>R/medications-predicates.R</code></a></small>
       <div class="d-none name"><code>is_diabetes_med.Rd</code></div>
     </div>
 
@@ -101,17 +101,9 @@ This function processes multiple inputs efficiently.</p>
 <span class="r-in"><span><span class="co"># Returns: c(1, 0)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Database usage: Applied to survey datasets</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">cycle3_meds</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>diabetes_med <span class="op">=</span> <span class="fu">is_diabetes_med</span><span class="op">(</span><span class="va">meucatc</span>, <span class="va">npi_25b</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   clinicid meucatc npi_25b diabetes_med</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        1 C07AA05       2            0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2        1 C09AA06       3            0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3        1 C08CA01       1            0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4        1 A10BC02       3            1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5        1 C07AA05       2            0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6        1 C09AA06       3            0</span>
+<span class="r-in"><span><span class="co"># library(dplyr)</span></span></span>
+<span class="r-in"><span><span class="co"># dataset |&gt;</span></span></span>
+<span class="r-in"><span><span class="co">#   mutate(diabetes_med = is_diabetes_med(meucatc, npi_25b))</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
