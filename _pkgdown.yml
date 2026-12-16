@@ -62,7 +62,6 @@ articles:
   - tagged_na_usage
   - derived_variables
 - title: "Reference"
-  desc: "Variable schema reference"
   contents:
   - variables_and_variable_details
 
