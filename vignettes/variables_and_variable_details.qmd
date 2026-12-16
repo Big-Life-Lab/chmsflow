@@ -40,7 +40,7 @@ cat(
 ```
 
 ```{r echo=FALSE, results='asis', warning=FALSE}
-datatable(variables, filter = "top", options = list(pageLength = 5))
+datatable(variables, options = list(pageLength = 5))
 ```
 
 ### Columns

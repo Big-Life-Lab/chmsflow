@@ -36,9 +36,9 @@ cycles, but the most common values are:
 
 `chmsflow` recodes the four CHMS category missing data categories values into 
 two NA values that are commonly used for most studies. NA(a) = 'not applicable' 
-and NA(b) = 'missing'. Furthermore, variables may be entirely missing from a 
-specific cycle, which results in 'not asked' missing data that is not included 
-or coded in CHMS surveys, recoded to NA(a)
+and NA(b) = 'missing'. Furthermore, variables may be entirely missing from a
+specific cycle, which results in 'not asked' missing data that is not included
+or coded in CHMS surveys, recoded to NA(c)
 
 **Summary of `tagged_na` values and their corresponding CHMS category values.**
 
