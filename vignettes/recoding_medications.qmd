@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r results='hide', message=FALSE, warning=FALSE, eval=TRUE}
+```{r, echo=FALSE, results='hide', message=FALSE, warning=FALSE}
 library(chmsflow)
 library(recodeflow)
 library(dplyr)
