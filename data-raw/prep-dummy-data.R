@@ -8,9 +8,11 @@ usethis::use_data(variables, overwrite = TRUE)
 usethis::use_data(variable_details, overwrite = TRUE)
 
 # Medication ATC code pool: mix of HTN and non-HTN drugs
-atc_pool <- c("C07AA05", "C09AA06", "C08CA01", "A10BC02", "A01AB05",
-              "N02BE01", "N05BA06", "R06AX13", "J01CA04", "B01AC06",
-              "A02BC01", "M01AE01", "H03AA01", "G03AA07", "L04AX03")
+atc_pool <- c(
+  "C07AA05", "C09AA06", "C08CA01", "A10BC02", "A01AB05",
+  "N02BE01", "N05BA06", "R06AX13", "J01CA04", "B01AC06",
+  "A02BC01", "M01AE01", "H03AA01", "G03AA07", "L04AX03"
+)
 atc_pool_lc <- tolower(atc_pool)
 
 # cycle 1
