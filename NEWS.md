@@ -1,5 +1,7 @@
 # chmsflow 0.1.0
 
+Accepted on CRAN on June 8, 2026.
+
 ## Basic features
 
 - Added variables.csv that contains list of CHMS variables in chmsflow.
