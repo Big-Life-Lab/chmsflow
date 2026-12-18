@@ -44,7 +44,11 @@ navbar:
         href: articles/derived_variables.html
     reference:
       text: Reference
-      href: reference/index.html
+      menu:
+      - text: Package index
+        href: reference/index.html
+      - text: Variable schema reference
+        href: articles/variables_and_variable_details.html
 
 articles:
 - title: "Tutorial"
