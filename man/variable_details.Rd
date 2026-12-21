@@ -5,7 +5,7 @@
 \alias{variable_details}
 \title{variable-details.csv}
 \source{
-See \url{https://big-life-lab.github.io/chmsflow/articles/variable_details.html} for more details.
+See \url{https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html} for more details.
 }
 \usage{
 data(variable_details)

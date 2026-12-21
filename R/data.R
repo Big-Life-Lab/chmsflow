@@ -5,7 +5,7 @@
 #' @name variables
 #' @docType data
 #' @usage data(variables)
-#' @source See \url{https://big-life-lab.github.io/chmsflow/articles/variables_sheet.html} for more details.
+#' @source See \url{https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html} for more details.
 #' @keywords datasets
 #' @examples
 #' data(variables)
@@ -19,7 +19,7 @@ NULL
 #' @name variable_details
 #' @docType data
 #' @usage data(variable_details)
-#' @source See \url{https://big-life-lab.github.io/chmsflow/articles/variable_details.html} for more details.
+#' @source See \url{https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html} for more details.
 #' @keywords datasets
 #' @examples
 #' data(variable_details)

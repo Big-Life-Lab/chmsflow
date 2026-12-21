@@ -7,7 +7,11 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r results='hide', message=FALSE, warning=FALSE, eval=TRUE}
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(comment = "#>")
+```
+
+```{r, echo=FALSE, results='hide', message=FALSE, warning=FALSE}
 library(chmsflow)
 library(recodeflow)
 library(dplyr)

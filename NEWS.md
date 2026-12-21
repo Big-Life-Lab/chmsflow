@@ -1,3 +1,26 @@
+# chmsflow 0.1.1
+
+## Bug fixes
+
+- Fixed `variableStart` and `databaseStart` errors in CSV worksheets:
+  - `variable-details.csv`: corrected `gfvd17dy` variableStart (pointed to wrong variable), fixed `income_impflag` cycle mappings, corrected misplaced variableStart values for medication variables (`misc_htn_med`, `bb_med`, `ccb_med`, `diur_med`), restricted `fmh_11`--`fmh_14` to cycles 1--4, fixed duplicate cycle5/cycle6 entries for `adj_hh_income` and `cvd_status`, removed stray tab characters.
+  - `variables.csv`: fixed `adj_hh_income` variableStart typo (`dhhdsz` → `dhhdhsz`), removed trailing tabs.
+- Removed 169 unnecessary uppercase cycle 6 overrides from `variableStart` column in `variables.csv` (data is `tolower()`'d before recoding).
+- Fixed dead pkgdown links (`variables_sheet.html` and `variable_details.html` → `variables_and_variable_details.html`) in CONTRIBUTING.md, R/data.R, and man pages.
+- Fixed dummy data to produce realistic analysis walkthrough results: diversified BP values, ethnicity codes, lab values, and medication ATC codes; reduced medication rows per person from ~80 to 4.
+- Removed DT dependency and non-functional datatable filter boxes from variable schema reference vignette.
+- Set `clean: true` in pkgdown GitHub Actions deploy to remove stale pages.
+
+## Documentation
+
+- Fixed incorrect column name references in vignettes (`recTo` → `recEnd`, `toType` → `typeEnd`, `fromType` → `typeStart`, `recFrom` → `recStart`).
+- Fixed stale hardcoded row indices in `how_to_add_variables` vignette that drifted after CSV edits.
+- Corrected `tagged_na` documentation: variables missing from a cycle are recoded to `NA(c)`, not `NA(a)`.
+- Updated RDC vignette: replaced `.libPaths()` workflow with `install.packages()` via vRDC Artifactory.
+- Added `comment = "#>"` to all vignette knitr options for cleaner rendered output.
+- Hidden `library()` setup chunks in vignettes (`echo = FALSE`).
+- Added "Variable schema reference" to pkgdown navbar under Reference dropdown.
+
 # chmsflow 0.1.0
 
 Accepted on CRAN on June 8, 2026.

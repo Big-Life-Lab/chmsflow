@@ -16,7 +16,6 @@ knitr::opts_chunk$set(
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 library(chmsflow)
-library(DT)
 library(knitr)
 library(kableExtra)
 ```
@@ -37,10 +36,6 @@ cat(
   "There are", nrow(variables), "variables, grouped in", sum(!duplicated(variables$subject)),
   "subjects and", sum(!duplicated(variables$section)), "sections.\n"
 )
-```
-
-```{r echo=FALSE, results='asis', warning=FALSE}
-datatable(variables, filter = "top", options = list(pageLength = 5))
 ```
 
 ### Columns
@@ -69,7 +64,6 @@ datatable(variables, filter = "top", options = list(pageLength = 5))
 cat(
   "There are", nrow(variable_details), "rows and", ncol(variable_details), "columns.\n"
 )
-datatable(variable_details, options = list(pageLength = 5))
 ```
 
 ### Row structure
