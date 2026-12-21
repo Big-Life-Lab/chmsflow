@@ -7,9 +7,6 @@
   - ubuntu-latest, R-devel
   - ubuntu-latest, R-release
   - ubuntu-latest, R-oldrel-1
-- win-builder (R-devel, 2026-05-19 r90065 ucrt): 0 errors | 0 warnings | 1 NOTE
-  (CRAN incoming feasibility — "New submission" plus two flagged words
-  that are not misspelled: see below)
 
 ## R CMD check results
 
@@ -17,19 +14,16 @@
 (Status: OK on macOS-latest, windows-latest, and ubuntu-latest for
 R-devel / R-release / R-oldrel-1).
 
-CRAN's incoming-feasibility check produces a single NOTE (confirmed via
-win-builder R-devel):
+## Changes since 0.1.0
 
-* **New submission.** This is the first CRAN release of chmsflow.
+Patch release with bug fixes and documentation improvements:
 
-* **Possibly misspelled words in DESCRIPTION.** CRAN's spell-checker
-  flags "CHMS" (the Canadian Health Measures Survey acronym used
-  throughout the package) and "Ludecke" (the surname of the author
-  cited for the sjmisc package). Both are intentional and correct.
+- Fixed `variableStart` and `databaseStart` errors in CSV metadata worksheets.
+- Fixed incorrect column name references, stale row indices, and dead links in vignettes.
+- Improved bundled dummy data to produce realistic analysis walkthrough results.
+- Removed DT from Suggests (no longer used in vignettes).
+- See NEWS.md for full details.
 
 ## Downstream dependencies
 
-This is a new submission; there are no reverse dependencies.
-
-The package's strong dependencies are dplyr, haven, purrr, and recodeflow.
-All four are on CRAN.
+There are no reverse dependencies.
