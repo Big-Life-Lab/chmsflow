@@ -1,12 +1,5 @@
 # Recoding CHMS medication variables
 
-``` r
-
-library(chmsflow)
-library(recodeflow)
-library(dplyr)
-```
-
 ## 1. Introduction
 
 chmsflow provides 16 functions that classify medications from ATC codes
@@ -95,13 +88,13 @@ cycle1_diab_data <- recode_after_meds(
 head(select(cycle1_diab_data, clinicid, diab_status))
 ```
 
-      clinicid diab_status
-    1        1           1
-    2        2           2
-    3        3        <NA>
-    4        4           1
-    5        5           1
-    6        6           2
+    #>   clinicid diab_status
+    #> 1        1           1
+    #> 2        2           2
+    #> 3        3           1
+    #> 4        4           1
+    #> 5        5           1
+    #> 6        6           1
 
 **Step 3** – Derive hypertension status. Requires: `cycle1` from Step 1.
 
@@ -126,20 +119,20 @@ cycle1_htn_data <- recode_after_meds(
 )
 ```
 
-    NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
+    #> NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
 
 ``` r
 
 head(select(cycle1_htn_data, clinicid, htn_status, htn_adj_status))
 ```
 
-      clinicid htn_status htn_adj_status
-    1        1          1              1
-    2        2          1              1
-    3        3          1              1
-    4        4          1              1
-    5        5          1              1
-    6        6          1              1
+    #>   clinicid htn_status htn_adj_status
+    #> 1        1          1              1
+    #> 2        2          2              2
+    #> 3        3          1              1
+    #> 4        4          1              1
+    #> 5        5          2              2
+    #> 6        6          1              1
 
 ### 3.2 Cycles 3–6
 
@@ -162,13 +155,13 @@ cycle3_diab_data <- recode_after_meds(
 head(select(cycle3_diab_data, clinicid, diab_status))
 ```
 
-      clinicid diab_status
-    1        1           1
-    2        2           1
-    3        3           1
-    4        4           1
-    5        5           1
-    6        6           1
+    #>   clinicid diab_status
+    #> 1        1           1
+    #> 2        2           1
+    #> 3        3           1
+    #> 4        4           1
+    #> 5        5        <NA>
+    #> 6        6           1
 
 **Step 3** – Derive hypertension status. Requires: `cycle3` from Step 1.
 
@@ -199,20 +192,20 @@ cycle3_htn_data <- recode_after_meds(
 )
 ```
 
-    NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
+    #> NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
 
 ``` r
 
 head(select(cycle3_htn_data, clinicid, htn_status, htn_adj_status))
 ```
 
-      clinicid htn_status htn_adj_status
-    1        1          1              1
-    2        2          1              1
-    3        3          1              1
-    4        4          1              1
-    5        5          1              1
-    6        6          1              1
+    #>   clinicid htn_status htn_adj_status
+    #> 1        1          1              1
+    #> 2        2          2              2
+    #> 3        3          1              1
+    #> 4        4          1              1
+    #> 5        5          2              2
+    #> 6        6          1              1
 
 ## 4. Advanced: using individual classification functions
 
@@ -230,21 +223,21 @@ returns `1`, `0`, or a `tagged_na()` code:
 is_beta_blocker("C07AA05", 1) # returns 1
 ```
 
-    [1] 1
+    #> [1] 1
 
 ``` r
 
 is_ace_inhibitor("C09AA02", 1) # returns 1
 ```
 
-    [1] 1
+    #> [1] 1
 
 ``` r
 
 is_diabetes_med("A10BA02", 1) # returns 1
 ```
 
-    [1] 1
+    #> [1] 1
 
 ### Cycle format differences
 
@@ -258,14 +251,14 @@ arguments for each slot:
 is_ace_med_cycles1to2(atc_101a = "C09AA02", mhr_101b = 1) # returns 1
 ```
 
-    [1] 1
+    #> [1] 1
 
 ``` r
 
 is_ace_med_cycles1to2(atc_101a = "C09AA02", mhr_101b = 6) # returns 0 (not taken recently)
 ```
 
-    [1] 0
+    #> [1] 0
 
 **Cycles 3–6** – one row per medication per respondent with two columns:
 `meucatc` (ATC code) and `npi_25b` (time last taken). Classify per row,
@@ -278,20 +271,20 @@ cycle3_meds |>
   aggregate_meds_by_person(variables = "ace_med")
 ```
 
-    # A tibble: 50 × 2
-       clinicid ace_med
-          <int>   <dbl>
-     1        1       1
-     2        2       1
-     3        3       1
-     4        4       1
-     5        5       1
-     6        6       1
-     7        7       1
-     8        8       1
-     9        9       1
-    10       10       1
-    # ℹ 40 more rows
+    #> # A tibble: 50 × 2
+    #>    clinicid ace_med
+    #>       <int>   <dbl>
+    #>  1        1       0
+    #>  2        2       1
+    #>  3        3       0
+    #>  4        4       1
+    #>  5        5       0
+    #>  6        6       0
+    #>  7        7       0
+    #>  8        8       0
+    #>  9        9       1
+    #> 10       10       1
+    #> # ℹ 40 more rows
 
 > **Warning**
 >

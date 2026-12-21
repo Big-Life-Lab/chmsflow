@@ -58,7 +58,15 @@ is_nsaid(c("M01AB05", "A10BB09"), c(1, 3))
 # Returns: c(1, 0)
 
 # Database usage: Applied to survey datasets
-# library(dplyr)
-# dataset |>
-#   mutate(nsaid = is_nsaid(meucatc, npi_25b))
+library(dplyr)
+cycle3_meds |>
+  mutate(nsaid = is_nsaid(meucatc, npi_25b)) |>
+  head()
+#>   clinicid meucatc npi_25b nsaid
+#> 1        1 A10BC02       3     0
+#> 2        1 M01AE01       2     1
+#> 3        1 C07AA05       1     0
+#> 4        1 N05BA06       1     0
+#> 5        2 C09AA06       4     0
+#> 6        2 A10BC02       1     0
 ```

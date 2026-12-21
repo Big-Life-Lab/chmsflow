@@ -79,8 +79,8 @@ head(result[, c("clinicid", "any_htn_med", "diab_med")])
 #>   clinicid any_htn_med diab_med
 #> 1        1           1        1
 #> 2        2           1        1
-#> 3        3           1        1
+#> 3        3           1        0
 #> 4        4           1        1
-#> 5        5           1        1
-#> 6        6           1        1
+#> 5        5           0        0
+#> 6        6           1        0
 ```

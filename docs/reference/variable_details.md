@@ -11,7 +11,7 @@ data(variable_details)
 ## Source
 
 See
-<https://big-life-lab.github.io/chmsflow/articles/variable_details.html>
+<https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html>
 for more details.
 
 ## Examples

@@ -3,11 +3,9 @@
 ## Overview
 
 Statistics Canada Research Data Centres (RDCs) provide access to CHMS
-master files in a controlled environment with no internet access. This
-means you cannot install packages from CRAN or GitHub inside the RDC.
-This vignette explains how to set up chmsflow at an RDC and how to
-organize your workflow between the RDC and your regular development
-environment.
+master files in a controlled environment. This vignette explains how to
+set up chmsflow at an RDC and how to organize your workflow between the
+RDC and your regular development environment.
 
 ## Workflow
 
@@ -17,9 +15,8 @@ Working with chmsflow at an RDC follows a three-step model:
     chmsflow’s bundled dummy data on your own computer. The dummy data
     mirrors the structure of the real CHMS data, so your code will run
     the same way inside the RDC.
-2.  **Have the RDC analyst set up the environment** – The RDC analyst
-    places the R packages, CHMS data files, and your R scripts into the
-    RDC environment (typically on your P drive).
+2.  **Set up the RDC environment** – Install the required R packages and
+    place your R scripts and CHMS data files in the RDC environment.
 3.  **Run inside the RDC** – Go into the RDC and run your tested scripts
     against the real CHMS master file data.
 
@@ -29,21 +26,15 @@ data.
 
 ## Setup inside the RDC
 
-### 1. Set the library path
+### 1. Install packages
 
-Since there is no internet access at the RDC, all R package dependencies
-(chmsflow, recodeflow, dplyr, haven, purrr, etc.) must be pre-installed
-in a folder on your P drive. The RDC analyst can do this for you. Then
-point R to that folder:
+The vRDC Artifactory can pull down R packages directly. Install chmsflow
+and its dependencies with:
 
 ``` r
 
-.libPaths("<path_to_your_P_drive_package_folder>")
+install.packages("chmsflow")
 ```
-
-Note that `renv` does not work at the RDC because
-[`renv::restore()`](https://rstudio.github.io/renv/reference/restore.html)
-requires internet access to download packages.
 
 ### 2. Load packages
 
@@ -125,9 +116,8 @@ for the medication recoding pipeline.
 - **Test thoroughly outside the RDC.** RDC time is limited. Use
   chmsflow’s dummy data to verify your code runs end-to-end before going
   in.
-- **Bring all dependencies.** Check what chmsflow imports by running
-  `tools::package_dependencies("chmsflow", recursive = TRUE)` outside
-  the RDC, and make sure all of those packages are on your P drive.
+- **Bring all dependencies.** `install.packages("chmsflow")` should pull
+  in all dependencies automatically via the vRDC Artifactory.
 - **Keep medication data separate.** Do not merge medication files into
   the main cycle files before loading. chmsflow expects them as separate
   objects for

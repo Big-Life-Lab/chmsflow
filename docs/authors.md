@@ -16,16 +16,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/Big-Life-Lab/chmsflow/blob/v0.1.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/Big-Life-Lab/chmsflow/blob/main/DESCRIPTION)
 
 Islam R, Manuel D (2026). *chmsflow: Transforming and Harmonizing CHMS
-Variables*. R package version 0.1.0,
+Variables*. R package version 0.1.1,
 <https://github.com/Big-Life-Lab/chmsflow>.
 
     @Manual{,
       title = {chmsflow: Transforming and Harmonizing CHMS Variables},
       author = {Rafidul Islam and Douglas Manuel},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.1},
       url = {https://github.com/Big-Life-Lab/chmsflow},
     }

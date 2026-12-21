@@ -1,12 +1,5 @@
 # Analysis walkthrough: hypertension prevalence
 
-``` r
-
-library(chmsflow)
-library(recodeflow)
-library(dplyr)
-```
-
 ## Overview
 
 This tutorial walks through a complete analysis using chmsflow:
@@ -33,14 +26,14 @@ has a main dataset (`cycle3`, `cycle4`, etc.) and a medication dataset
 dim(cycle3)
 ```
 
-    [1] 50 81
+    #> [1] 50 81
 
 ``` r
 
 dim(cycle3_meds)
 ```
 
-    [1] 4000    3
+    #> [1] 200   3
 
 At an RDC, you would load real CHMS data from Stata or SAS files
 instead. See [Using chmsflow at an
@@ -71,24 +64,22 @@ dataset.
 select(cycle3, clinicid, any_htn_med, diab_med) |> head()
 ```
 
-      clinicid any_htn_med diab_med
-    1        1           1        1
-    2        2           1        1
-    3        3           1        1
-    4        4           1        1
-    5        5           1        1
-    6        6           1        1
+    #>   clinicid any_htn_med diab_med
+    #> 1        1           1        1
+    #> 2        2           1        1
+    #> 3        3           1        0
+    #> 4        4           1        1
+    #> 5        5           0        0
+    #> 6        6           1        0
 
 ## 3. Derive hypertension status
 
 Use
 [`recode_after_meds()`](https://big-life-lab.github.io/chmsflow/reference/recode_after_meds.md)
-instead of
-[`rec_with_table()`](https://rdrr.io/pkg/recodeflow/man/rec_with_table.html)
-for variables that depend on medication status. It automatically
-excludes medication-specific rows from `variable_details` so the
-pre-computed medication columns are passed through rather than
-re-derived.
+instead of `rec_with_table()` for variables that depend on medication
+status. It automatically excludes medication-specific rows from
+`variable_details` so the pre-computed medication columns are passed
+through rather than re-derived.
 
 Hypertension derivation requires a chain of intermediate variables:
 blood pressure measurements, comorbidities (diabetes, CVD, CKD), and
@@ -116,7 +107,7 @@ htn_variables <- c(
 cycle3_htn <- recode_after_meds(cycle3, htn_variables)
 ```
 
-    NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
+    #> NOTE for pgdcgt: Respondents who respond as indigenous to previous question are identified as 'not applicable' in this question. Recode to other"
 
 ## 4. Inspect results
 
@@ -135,17 +126,17 @@ cycle3_htn |>
   head(10)
 ```
 
-       clinicid htn_status htn_adj_status
-    1         1          1              1
-    2         2          1              1
-    3         3          1              1
-    4         4          1              1
-    5         5          1              1
-    6         6          1              1
-    7         7          1              1
-    8         8          1              1
-    9         9          1              1
-    10       10          1              1
+    #>    clinicid htn_status htn_adj_status
+    #> 1         1          1              1
+    #> 2         2          2              2
+    #> 3         3          1              1
+    #> 4         4          1              1
+    #> 5         5          2              2
+    #> 6         6          1              1
+    #> 7         7          1              1
+    #> 8         8          1              1
+    #> 9         9          1              1
+    #> 10       10          1              1
 
 To see the distribution and prevalence:
 
@@ -154,9 +145,9 @@ To see the distribution and prevalence:
 table(cycle3_htn$htn_status, useNA = "always")
 ```
 
-
-       1 <NA>
-      50    0 
+    #>
+    #>    1    2 <NA>
+    #>   40   10    0
 
 ``` r
 
@@ -169,8 +160,8 @@ cycle3_htn |>
   )
 ```
 
-       n n_htn prevalence
-    1 50    50          1
+    #>    n n_htn prevalence
+    #> 1 50    40        0.8
 
 For more on how chmsflow handles missing data codes, see [Missing data
 (tagged_na)](https://big-life-lab.github.io/chmsflow/articles/tagged_na_usage.md).

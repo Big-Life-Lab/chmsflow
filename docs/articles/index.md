@@ -26,7 +26,5 @@
 
 ### Reference
 
-Variable schema reference
-
 - [Variable schema
   reference](https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.md):

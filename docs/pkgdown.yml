@@ -1,5 +1,5 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   analysis_walkthrough: analysis_walkthrough.html
@@ -11,7 +11,7 @@ articles:
   tagged_na_usage: tagged_na_usage.html
   using_chmsflow_at_an_rdc: using_chmsflow_at_an_rdc.html
   variables_and_variable_details: variables_and_variable_details.html
-last_built: 2026-06-09T15:53Z
+last_built: 2026-12-21T18:51Z
 urls:
   reference: https://big-life-lab.github.io/chmsflow/reference
   article: https://big-life-lab.github.io/chmsflow/articles

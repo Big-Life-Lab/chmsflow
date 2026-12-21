@@ -1,10 +1,5 @@
 # Get started
 
-``` r
-
-library(chmsflow)
-```
-
 ## 1. Introduction
 
 chmsflow harmonizes variables from the Canadian Health Measures Survey
@@ -79,28 +74,28 @@ cycle4_ages <- rec_with_table(
 )
 ```
 
-    Using the passed data variable name as database_name
+    #> Using the passed data variable name as database_name
 
-    The variable clc_age was recoded into clc_age for the database cycle4 the following recodes were made: 
+    #> The variable clc_age was recoded into clc_age for the database cycle4 the following recodes were made:
 
-      value_to       From rows_recoded
-    1     copy    [3, 80]           50
-    2    NA::a        996            0
-    3    NA::b [997, 999]            0
-    4     <NA>       else            0
+    #>   value_to       From rows_recoded
+    #> 1     copy    [3, 80]           50
+    #> 2    NA::a        996            0
+    #> 3    NA::b [997, 999]            0
+    #> 4     <NA>       else            0
 
 ``` r
 
 head(cycle4_ages)
 ```
 
-      clc_age
-    1      73
-    2      33
-    3      22
-    4      47
-    5      74
-    6      22
+    #>   clc_age
+    #> 1      73
+    #> 2      33
+    #> 3      22
+    #> 4      47
+    #> 5      74
+    #> 6      22
 
 ## 4. Variable types
 
@@ -121,29 +116,29 @@ cycle4_sexes <- rec_with_table(
 )
 ```
 
-    Using the passed data variable name as database_name
+    #> Using the passed data variable name as database_name
 
-    The variable clc_sex was recoded into clc_sex for the database cycle4 the following recodes were made: 
+    #> The variable clc_sex was recoded into clc_sex for the database cycle4 the following recodes were made:
 
-      value_to   From rows_recoded
-    1        1      1           27
-    2        2      2           23
-    3    NA::a      6            0
-    4    NA::b [7, 9]            0
-    5    NA(b)   else            0
+    #>   value_to   From rows_recoded
+    #> 1        1      1           27
+    #> 2        2      2           23
+    #> 3    NA::a      6            0
+    #> 4    NA::b [7, 9]            0
+    #> 5    NA(b)   else            0
 
 ``` r
 
 head(cycle4_sexes)
 ```
 
-      clc_sex
-    1       2
-    2       2
-    3       2
-    4       2
-    5       2
-    6       2
+    #>   clc_sex
+    #> 1       2
+    #> 2       2
+    #> 3       2
+    #> 4       2
+    #> 5       2
+    #> 6       2
 
 ### 4.2 Transformed variables (continuous to categorical)
 
@@ -159,31 +154,31 @@ cycle4_categorical_ages <- rec_with_table(
 )
 ```
 
-    Using the passed data variable name as database_name
+    #> Using the passed data variable name as database_name
 
-    The variable clc_age was recoded into agegroup4 for the database cycle4 the following recodes were made: 
+    #> The variable clc_age was recoded into agegroup4 for the database cycle4 the following recodes were made:
 
-      value_to       From rows_recoded
-    1        1   [20, 39]           12
-    2        2   [40, 59]           23
-    3        3   [60, 69]            6
-    4        4   [70, 79]            9
-    5    NA::a        996            0
-    6    NA::b [997, 999]            0
-    7    NA(b)       else            0
+    #>   value_to       From rows_recoded
+    #> 1        1   [20, 39]           12
+    #> 2        2   [40, 59]           23
+    #> 3        3   [60, 69]            6
+    #> 4        4   [70, 79]            9
+    #> 5    NA::a        996            0
+    #> 6    NA::b [997, 999]            0
+    #> 7    NA(b)       else            0
 
 ``` r
 
 head(cycle4_categorical_ages)
 ```
 
-      agegroup4
-    1         4
-    2         1
-    3         1
-    4         2
-    5         4
-    6         1
+    #>   agegroup4
+    #> 1         4
+    #> 2         1
+    #> 3         1
+    #> 4         2
+    #> 5         4
+    #> 6         1
 
 ### 4.3 Derived variables (computed by functions)
 
@@ -203,28 +198,28 @@ cycle4_adjusted_SBPs <- rec_with_table(
 )
 ```
 
-    Using the passed data variable name as database_name
+    #> Using the passed data variable name as database_name
 
-    The variable bpmdpbps was recoded into bpmdpbps for the database cycle4 the following recodes were made: 
+    #> The variable bpmdpbps was recoded into bpmdpbps for the database cycle4 the following recodes were made:
 
-      value_to       From rows_recoded
-    1     copy  [73, 216]           50
-    2    NA::a        996            0
-    3    NA::b [997, 999]            0
-    4     <NA>       else            0
+    #>   value_to       From rows_recoded
+    #> 1     copy  [73, 216]           50
+    #> 2    NA::a        996            0
+    #> 3    NA::b [997, 999]            0
+    #> 4     <NA>       else            0
 
 ``` r
 
 head(cycle4_adjusted_SBPs)
 ```
 
-      bpmdpbps sbp_adj_mmhg
-    1      207       203.91
-    2      101       105.33
-    3       92        96.96
-    4      196       193.68
-    5      152       152.76
-    6       79        84.87
+    #>   bpmdpbps sbp_adj_mmhg
+    #> 1      207       203.91
+    #> 2      101       105.33
+    #> 3       92        96.96
+    #> 4      196       193.68
+    #> 5      152       152.76
+    #> 6       79        84.87
 
 ## 5. Next steps
 

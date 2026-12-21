@@ -6,10 +6,8 @@ This page outlines how to contribute to the `chmsflow` package.
 
 ### Transforming existing CHMS variables
 
-Using the naming conventions described in the
-[`variables.csv`](https://big-life-lab.github.io/chmsflow/articles/variables_sheet.html)
-and
-[`variable_details.csv`](https://big-life-lab.github.io/chmsflow/articles/variable_details.html)
+Using the naming conventions described in the [`variables.csv` and
+`variable_details.csv`](https://big-life-lab.github.io/chmsflow/articles/variables_and_variable_details.html)
 you can add more CHMS variables that can be transformed and harmonized
 across cycles.
 

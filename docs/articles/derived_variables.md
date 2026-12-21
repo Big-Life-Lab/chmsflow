@@ -1,10 +1,5 @@
 # Derived variables
 
-``` r
-
-library(chmsflow)
-```
-
 ## Introduction
 
 There are two types of derived variables in the CHMS surveys. Both are
@@ -25,9 +20,7 @@ For example, GFR (`gfr_ml_min`) has:
 - `recEnd`: `Func::calculate_gfr`
 - `variableStart`: `DerivedVar::[lab_bcre, pgdcgt, clc_sex, clc_age]`
 
-This tells
-[`rec_with_table()`](https://rdrr.io/pkg/recodeflow/man/rec_with_table.html)
-to call
+This tells `rec_with_table()` to call
 [`calculate_gfr()`](https://big-life-lab.github.io/chmsflow/reference/calculate_gfr.md)
 with the four input variables.
 
@@ -35,7 +28,7 @@ with the four input variables.
 
 Since derived variables depend on their input variables, you must list
 both the derived variable and its inputs when calling
-[`rec_with_table()`](https://rdrr.io/pkg/recodeflow/man/rec_with_table.html):
+`rec_with_table()`:
 
 ``` r
 
@@ -50,9 +43,7 @@ cycle2_gfr <- recodeflow::rec_with_table(
 For variables that depend on medication status (e.g., hypertension,
 diabetes), use
 [`recode_after_meds()`](https://big-life-lab.github.io/chmsflow/reference/recode_after_meds.md)
-instead of
-[`rec_with_table()`](https://rdrr.io/pkg/recodeflow/man/rec_with_table.html).
-See [Recoding
+instead of `rec_with_table()`. See [Recoding
 medications](https://big-life-lab.github.io/chmsflow/articles/recoding_medications.md)
 and [Analysis
 walkthrough](https://big-life-lab.github.io/chmsflow/articles/analysis_walkthrough.md)

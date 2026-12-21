@@ -81,10 +81,10 @@ result <- recode_meds_cycles1to2(
 #> Warning:  is missing from variable details therefore cannot be recoded
 head(result[, c("clinicid", "any_htn_med", "diab_med")])
 #>   clinicid any_htn_med diab_med
-#> 1        1           1        0
+#> 1        1           1        1
 #> 2        2           1        0
-#> 3        3           1        0
+#> 3        3           1        1
 #> 4        4           1        1
-#> 5        5           1        0
-#> 6        6           1        0
+#> 5        5           1        1
+#> 6        6           1        1
 ```

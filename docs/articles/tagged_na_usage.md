@@ -31,7 +31,7 @@ into two NA values that are commonly used for most studies. NA(a) = ‘not
 applicable’ and NA(b) = ‘missing’. Furthermore, variables may be
 entirely missing from a specific cycle, which results in ‘not asked’
 missing data that is not included or coded in CHMS surveys, recoded to
-NA(a)
+NA(c).
 
 **Summary of `tagged_na` values and their corresponding CHMS category
 values.**
@@ -55,7 +55,7 @@ x <- c(1:5, tagged_na("a"), tagged_na("b"))
 na_tag(x)
 ```
 
-    [1] NA  NA  NA  NA  NA  "a" "b"
+    #> [1] NA  NA  NA  NA  NA  "a" "b"
 
 ``` r
 
@@ -63,7 +63,7 @@ na_tag(x)
 print_tagged_na(x)
 ```
 
-    [1]     1     2     3     4     5 NA(a) NA(b)
+    #> [1]     1     2     3     4     5 NA(a) NA(b)
 
 ``` r
 
@@ -71,14 +71,14 @@ print_tagged_na(x)
 x
 ```
 
-    [1]  1  2  3  4  5 NA NA
+    #> [1]  1  2  3  4  5 NA NA
 
 ``` r
 
 is.na(x)
 ```
 
-    [1] FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE
+    #> [1] FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE
 
 ## Using tagged_na for creating derived variables
 

@@ -88,7 +88,7 @@ where to find the source data. It supports several formats:
 | `[variable_name]` | Same name across all cycles | `[clc_age]` |
 | `cycle1::name1, [default_name]` | Cycle-specific exception with a default | `cycle1::amsdmva1, [ammdmva1]` |
 | `DerivedVar::[var1, var2, ...]` | Computed by a function from listed inputs | `DerivedVar::[lab_bcre, pgdcgt, clc_sex, clc_age]` |
-| `Func::function_name` | The R function that computes the derived variable (in `recTo`) | `Func::calculate_gfr` |
+| `Func::function_name` | The R function that computes the derived variable (in `recEnd`) | `Func::calculate_gfr` |
 
 ### The `recStart` and `recEnd` columns
 
@@ -97,11 +97,10 @@ values:
 
 - **Continuous pass-through**: `recStart = "copy"` passes the value
   unchanged
-- **Category mapping**: `recStart` and `recEnd` define source ranges
-  (e.g., `[1, 3]`), and the row’s `recTo` column gives the harmonized
-  value
-- **Missing data**: rows with `recTo = "NA::a"` or `recTo = "NA::b"` map
-  specific source codes to tagged NA values
+- **Category mapping**: `recStart` defines the source value or range
+  (e.g., `[7, 9]`), and `recEnd` gives the harmonized value
+- **Missing data**: rows with `recEnd = "NA::a"` or `recEnd = "NA::b"`
+  map specific source codes to tagged NA values
 
 ### Missing data semantics
 
