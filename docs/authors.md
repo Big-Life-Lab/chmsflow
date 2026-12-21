@@ -16,7 +16,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/Big-Life-Lab/chmsflow/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/Big-Life-Lab/chmsflow/blob/v0.1.1/DESCRIPTION)
 
 Islam R, Manuel D (2026). *chmsflow: Transforming and Harmonizing CHMS
 Variables*. R package version 0.1.1,
